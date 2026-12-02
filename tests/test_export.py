@@ -56,7 +56,9 @@ class TestWriteTitlesAndTags(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, 'out.csv')
             write_titles_and_tags(self.entries, path)
-            with open(path, encoding='utf-8', newline='') as f:
+            with open(path, 'rb') as f:
+                self.assertTrue(f.read().startswith(b'\xef\xbb\xbfid,'), 'CSV needs a UTF-8 BOM for Excel')
+            with open(path, encoding='utf-8-sig', newline='') as f:
                 rows = list(csv.reader(f))
             self.assertEqual(rows, [['id', 'title', 'tags'], ['1', 'タイトル', 'a, b'], ['2', 'Two', '']])
 

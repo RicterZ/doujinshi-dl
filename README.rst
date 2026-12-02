@@ -205,8 +205,8 @@ Page selection accepts a single page, a range, or a combination, such as ``1``,
    doujinshi-dl --favorites --export-tags favorites.csv
 
 ``--export-tags [FILE]`` writes the ID, title, and tags of each result to ``FILE``
-inside ``--output`` (default ``titles_tags.json``). A ``.csv`` name produces CSV;
-anything else produces JSON. It also works with ``--search``, ``--artist``, and ``--id``.
+inside ``--output`` (default ``titles_tags.json``). A ``.csv`` name produces CSV that
+opens correctly in Excel; anything else produces JSON. It also works with ``--search``, ``--artist``, and ``--id``.
 
 Search syntax depends on the plugin. Use ``--artist`` to query by artist.
 ``--sorting`` accepts ``recent``, ``popular``, ``popular-today``, ``popular-week``,
