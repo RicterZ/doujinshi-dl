@@ -30,7 +30,8 @@ def write_titles_and_tags(entries, path) -> None:
         os.makedirs(parent, exist_ok=True)
 
     if path.lower().endswith('.csv'):
-        with open(path, 'w', encoding='utf-8', newline='') as f:
+        # The BOM makes Excel read the file as UTF-8 instead of garbling non-ASCII titles.
+        with open(path, 'w', encoding='utf-8-sig', newline='') as f:
             writer = csv.writer(f)
             writer.writerow(['id', 'title', 'tags'])
             for e in entries:

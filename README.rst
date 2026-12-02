@@ -18,6 +18,8 @@ Python 3.12 is recommended; the installation commands below tell uv to select it
 Quick start
 -------------
 
+On Windows, follow `Install on Windows`_ instead.
+
 Install uv following the `official installation guide <https://docs.astral.sh/uv/getting-started/installation/>`_.
 On macOS, you can also use Homebrew:
 
@@ -74,6 +76,58 @@ For PDF export, add ``img2pdf`` while keeping the site plugin:
 
    uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf doujinshi-dl
 
+Install on Windows
+~~~~~~~~~~~~~~~~~~~~
+
+These steps use PowerShell on Windows 10 or 11 and install the latest code from this
+repository, including ``--export-tags``. Git and Python are not required: uv downloads
+Python 3.12 itself.
+
+1. Install uv, then close PowerShell and open a new window:
+
+   .. code-block:: powershell
+
+      powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+   ``winget install --id=astral-sh.uv -e`` also works.
+
+2. Install the application and site plugin, then open a new PowerShell window:
+
+   .. code-block:: powershell
+
+      uv tool install --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
+      uv tool update-shell
+
+3. Recommended: keep settings in your user folder. The plugin stores your token and
+   download history under ``HOME``, which Windows does not set, so they otherwise go to
+   ``%TEMP%\.doujinshi-dl``, where Disk Cleanup or Storage Sense can delete them.
+   Run this once, then open a new PowerShell window:
+
+   .. code-block:: powershell
+
+      [Environment]::SetEnvironmentVariable('HOME', $env:USERPROFILE, 'User')
+
+   Settings are then saved in ``C:\Users\<you>\.doujinshi-dl``.
+
+4. Save your API token, then export your favorites or download as usual:
+
+   .. code-block:: powershell
+
+      doujinshi-dl --token "YOUR_API_TOKEN"
+      doujinshi-dl --favorites --export-tags
+
+   The export is saved as ``titles_tags.json`` in the current folder.
+
+To update, run the install command again with ``--reinstall``. ``uv tool upgrade`` does
+not download new code for this kind of install:
+
+.. code-block:: powershell
+
+   uv tool install --reinstall --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
+
+For PDF export, add ``--with img2pdf`` to the install command. To remove the tool, run
+``uv tool uninstall doujinshi-dl``.
+
 Install from source
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -97,8 +151,10 @@ Activate the environment to use the remaining ``doujinshi-dl`` commands in this 
    doujinshi-dl --help
 
 For fish, use ``source .venv/bin/activate.fish``. For Windows PowerShell, use
-``.venv\Scripts\Activate.ps1``. You can also run the executable directly, for example
-``.venv/bin/doujinshi-dl`` on macOS or Linux.
+``.venv\Scripts\Activate.ps1``; if PowerShell reports that running scripts is disabled,
+run ``Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`` once. You can also run the
+executable directly: ``.venv/bin/doujinshi-dl`` on macOS or Linux, or
+``.venv\Scripts\doujinshi-dl.exe`` on Windows.
 
 To enable PDF export in this environment, run ``uv pip install img2pdf``.
 The project uses the Poetry build backend; uv handles build dependencies automatically,
@@ -149,8 +205,8 @@ Page selection accepts a single page, a range, or a combination, such as ``1``,
    doujinshi-dl --favorites --export-tags favorites.csv
 
 ``--export-tags [FILE]`` writes the ID, title, and tags of each result to ``FILE``
-inside ``--output`` (default ``titles_tags.json``). A ``.csv`` name produces CSV;
-anything else produces JSON. It also works with ``--search``, ``--artist``, and ``--id``.
+inside ``--output`` (default ``titles_tags.json``). A ``.csv`` name produces CSV that
+opens correctly in Excel; anything else produces JSON. It also works with ``--search``, ``--artist``, and ``--id``.
 
 Search syntax depends on the plugin. Use ``--artist`` to query by artist.
 ``--sorting`` accepts ``recent``, ``popular``, ``popular-today``, ``popular-week``,
