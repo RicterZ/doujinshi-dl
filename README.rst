@@ -83,7 +83,7 @@ editable mode alongside the site plugin:
 
 .. code-block:: bash
 
-   git clone https://github.com/RicterZ/doujinshi-dl.git
+   git clone https://github.com/corruptnova/doujinshi-dl/tree/claude/wonderful-ritchie-xqfk7z
    cd doujinshi-dl
    uv venv --python 3.12
    uv pip install -e . doujinshi-dl-nhentai
