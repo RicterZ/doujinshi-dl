@@ -83,7 +83,7 @@ editable mode alongside the site plugin:
 
 .. code-block:: bash
 
-   git clone https://github.com/RicterZ/doujinshi-dl.git
+   git clone https://github.com/corruptnova/doujinshi-dl.git
    cd doujinshi-dl
    uv venv --python 3.12
    uv pip install -e . doujinshi-dl-nhentai
@@ -143,6 +143,14 @@ Page selection accepts a single page, a range, or a combination, such as ``1``,
 
    # Download selected favorites pages, waiting 1 second between galleries
    doujinshi-dl --favorites --page 3-5,7 --download --delay 1
+
+   # Save only the titles and tags of all favorites, without downloading images
+   doujinshi-dl --favorites --export-tags --output ./downloads
+   doujinshi-dl --favorites --export-tags favorites.csv
+
+``--export-tags [FILE]`` writes the ID, title, and tags of each result to ``FILE``
+inside ``--output`` (default ``titles_tags.json``). A ``.csv`` name produces CSV;
+anything else produces JSON. It also works with ``--search``, ``--artist``, and ``--id``.
 
 Search syntax depends on the plugin. Use ``--artist`` to query by artist.
 ``--sorting`` accepts ``recent``, ``popular``, ``popular-today``, ``popular-week``,
