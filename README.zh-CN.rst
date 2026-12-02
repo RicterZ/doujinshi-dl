@@ -26,11 +26,12 @@ Windows 用户请改为按照 `在 Windows 上安装`_ 操作。
 
    brew install uv
 
-将主程序和插件安装在同一个隔离环境中：
+将主程序和插件安装在同一个隔离环境中。以下命令安装本仓库的最新代码，其中包含
+``--export-tags``；PyPI 上发布的 ``doujinshi-dl`` 不包含该功能。
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai doujinshi-dl
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
    uv tool update-shell
 
 重新打开终端，然后检查命令是否可用：
@@ -59,18 +60,19 @@ Windows 用户请改为按照 `在 Windows 上安装`_ 操作。
 单独安装到另一个环境中的插件无法被发现。当前程序自动加载第一个发现的站点插件，
 建议每个环境只安装一个站点插件。
 
-更新或卸载：
+更新到最新代码或卸载。必须加 ``--reinstall`` 才会下载新代码，已额外安装的包会保留。
+更新后 uv 仍可能显示 “Nothing to upgrade”。
 
 .. code-block:: bash
 
-   uv tool upgrade doujinshi-dl
+   uv tool upgrade --reinstall doujinshi-dl
    uv tool uninstall doujinshi-dl
 
-需要导出 PDF 时，额外安装 ``img2pdf``，同时保留站点插件：
+需要导出 PDF 时，加上 ``img2pdf`` 重新执行安装命令：
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf doujinshi-dl
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
 
 在 Windows 上安装
 ~~~~~~~~~~~~~~~~~~~
@@ -112,15 +114,7 @@ Windows 用户请改为按照 `在 Windows 上安装`_ 操作。
 
    导出结果保存为当前目录下的 ``titles_tags.json``。
 
-更新时，加上 ``--reinstall`` 重新执行安装命令。对于这种安装方式，
-``uv tool upgrade`` 不会下载新代码：
-
-.. code-block:: powershell
-
-   uv tool install --reinstall --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
-
-需要导出 PDF 时，在安装命令中加上 ``--with img2pdf``。卸载请运行
-``uv tool uninstall doujinshi-dl``。
+更新、PDF 导出和卸载与其他系统相同，参见 `管理命令行工具`_。
 
 从源码安装
 ~~~~~~~~~~~~

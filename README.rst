@@ -27,11 +27,13 @@ On macOS, you can also use Homebrew:
 
    brew install uv
 
-Install the application and site plugin in the same isolated environment:
+Install the application and site plugin in the same isolated environment. This
+installs the latest code from this repository, which includes ``--export-tags``;
+the ``doujinshi-dl`` release on PyPI does not.
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai doujinshi-dl
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
    uv tool update-shell
 
 Open a new terminal and check that the command is available:
@@ -63,18 +65,20 @@ plugin with ``--with`` so it shares that environment; plugins installed elsewher
 cannot be discovered. The application currently loads the first site plugin it finds,
 so install only one site plugin per environment.
 
-Update or uninstall:
+Update to the latest code, or uninstall. ``--reinstall`` is required to download new
+code, and it keeps any extra packages you added. uv may still print
+"Nothing to upgrade" after updating.
 
 .. code-block:: bash
 
-   uv tool upgrade doujinshi-dl
+   uv tool upgrade --reinstall doujinshi-dl
    uv tool uninstall doujinshi-dl
 
-For PDF export, add ``img2pdf`` while keeping the site plugin:
+For PDF export, run the install command again with ``img2pdf`` added:
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf doujinshi-dl
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
 
 Install on Windows
 ~~~~~~~~~~~~~~~~~~~~
@@ -118,15 +122,8 @@ Python 3.12 itself.
 
    The export is saved as ``titles_tags.json`` in the current folder.
 
-To update, run the install command again with ``--reinstall``. ``uv tool upgrade`` does
-not download new code for this kind of install:
-
-.. code-block:: powershell
-
-   uv tool install --reinstall --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
-
-For PDF export, add ``--with img2pdf`` to the install command. To remove the tool, run
-``uv tool uninstall doujinshi-dl``.
+Updating, PDF export, and uninstalling work the same as on other systems; see
+`Manage the command-line tool`_.
 
 Install from source
 ~~~~~~~~~~~~~~~~~~~~~
