@@ -151,6 +151,10 @@ def cmd_parser():
                         help='generate a metadata file in doujinshi format')
     parser.add_argument('--update-meta', dest='update_metadata', action='store_true', default=False,
                         help='update the metadata file of a doujinshi, update CBZ metadata if exists')
+    parser.add_argument('--export-tags', dest='export_tags', type=str, nargs='?', const='titles_tags.json',
+                        metavar='FILE',
+                        help='only save the id, title and tags of each doujinshi (no images) to FILE, '
+                             'relative to --output; .csv for CSV, otherwise JSON (default: titles_tags.json)')
 
     parser.add_argument('--rm-origin-dir', dest='rm_origin_dir', action='store_true', default=False,
                         help='remove downloaded doujinshi dir when generated CBZ or PDF file')

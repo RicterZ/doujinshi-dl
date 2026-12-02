@@ -9,6 +9,7 @@ import urllib3.exceptions
 from doujinshi_dl.cmdline import cmd_parser, banner, write_config
 from doujinshi_dl.core.registry import get_first_plugin
 from doujinshi_dl.core import config as core_config
+from doujinshi_dl.core.utils.export import export_titles_and_tags
 from doujinshi_dl.downloader import Downloader, CompressedDownloader
 from doujinshi_dl.logger import logger
 from doujinshi_dl.utils import (
@@ -68,7 +69,7 @@ def main():
     page_list = paging(options.page)
 
     if options.favorites:
-        if not options.is_download:
+        if not options.is_download and not options.export_tags:
             logger.warning('You do not specify --download option')
 
         doujinshis = parser.favorites(page=page_list) if options.page else parser.favorites()
@@ -100,6 +101,13 @@ def main():
         doujinshi_ids = options.id
 
     plugin.print_results(doujinshis)
+
+    if options.export_tags:
+        ids = [i['id'] for i in doujinshis] if doujinshis else (doujinshi_ids or [])
+        export_titles_and_tags(parser, ids, os.path.join(options.output_dir, options.export_tags),
+                               delay=options.delay)
+        return
+
     if options.is_download and doujinshis:
         doujinshi_ids = [i['id'] for i in doujinshis]
 

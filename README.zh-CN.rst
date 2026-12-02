@@ -138,6 +138,14 @@ fish 使用 ``source .venv/bin/activate.fish``；Windows PowerShell 使用
    # 下载指定页范围的收藏，每部作品之间等待 1 秒
    doujinshi-dl --favorites --page 3-5,7 --download --delay 1
 
+   # 只保存全部收藏的标题和标签，不下载图片
+   doujinshi-dl --favorites --export-tags --output ./downloads
+   doujinshi-dl --favorites --export-tags favorites.csv
+
+``--export-tags [FILE]`` 将每个结果的 ID、标题和标签写入 ``--output`` 目录下的
+``FILE``（默认 ``titles_tags.json``）。文件名以 ``.csv`` 结尾时输出 CSV，否则输出 JSON。
+该选项同样适用于 ``--search``、``--artist`` 和 ``--id``。
+
 搜索语法由插件决定。``--artist`` 可以按作者查询；``--sorting`` 可选
 ``recent``、``popular``、``popular-today``、``popular-week`` 或 ``date``，
 默认值为 ``popular``，实际支持情况取决于站点。
