@@ -17,6 +17,8 @@ HTML 阅读器，以及 CBZ、PDF 和 ZIP 导出。
 快速开始
 ----------
 
+Windows 用户请改为按照 `在 Windows 上安装`_ 操作。
+
 先按 `uv 官方安装指南 <https://docs.astral.sh/uv/getting-started/installation/>`_
 安装 uv。macOS 也可以通过 Homebrew 安装：
 
@@ -24,11 +26,12 @@ HTML 阅读器，以及 CBZ、PDF 和 ZIP 导出。
 
    brew install uv
 
-将主程序和插件安装在同一个隔离环境中：
+将主程序和插件安装在同一个隔离环境中。以下命令安装本仓库的最新代码，其中包含
+``--export-tags``；PyPI 上发布的 ``doujinshi-dl`` 不包含该功能。
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai doujinshi-dl
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
    uv tool update-shell
 
 重新打开终端，然后检查命令是否可用：
@@ -57,18 +60,61 @@ HTML 阅读器，以及 CBZ、PDF 和 ZIP 导出。
 单独安装到另一个环境中的插件无法被发现。当前程序自动加载第一个发现的站点插件，
 建议每个环境只安装一个站点插件。
 
-更新或卸载：
+更新到最新代码或卸载。必须加 ``--reinstall`` 才会下载新代码，已额外安装的包会保留。
+更新后 uv 仍可能显示 “Nothing to upgrade”。
 
 .. code-block:: bash
 
-   uv tool upgrade doujinshi-dl
+   uv tool upgrade --reinstall doujinshi-dl
    uv tool uninstall doujinshi-dl
 
-需要导出 PDF 时，额外安装 ``img2pdf``，同时保留站点插件：
+需要导出 PDF 时，加上 ``img2pdf`` 重新执行安装命令：
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf doujinshi-dl
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
+
+在 Windows 上安装
+~~~~~~~~~~~~~~~~~~~
+
+以下步骤在 Windows 10 或 11 的 PowerShell 中执行，安装本仓库的最新代码（包含
+``--export-tags``）。无需预先安装 Git 或 Python，uv 会自动下载 Python 3.12。
+
+1. 安装 uv，然后关闭 PowerShell 并打开一个新窗口：
+
+   .. code-block:: powershell
+
+      powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+   也可以使用 ``winget install --id=astral-sh.uv -e``。
+
+2. 安装主程序和站点插件，然后打开一个新的 PowerShell 窗口：
+
+   .. code-block:: powershell
+
+      uv tool install --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
+      uv tool update-shell
+
+3. 建议：将设置保存在用户目录中。插件把 token 和下载历史保存在 ``HOME`` 目录下，
+   而 Windows 默认不设置 ``HOME``，因此它们会被放到 ``%TEMP%\.doujinshi-dl``，
+   可能被磁盘清理或存储感知删除。执行一次以下命令，然后打开一个新的 PowerShell 窗口：
+
+   .. code-block:: powershell
+
+      [Environment]::SetEnvironmentVariable('HOME', $env:USERPROFILE, 'User')
+
+   之后设置会保存在 ``C:\Users\<用户名>\.doujinshi-dl``。
+
+4. 保存 API token，然后导出收藏或照常下载：
+
+   .. code-block:: powershell
+
+      doujinshi-dl --token "YOUR_API_TOKEN"
+      doujinshi-dl --favorites --export-tags
+
+   导出结果保存为当前目录下的 ``titles_tags.json``。
+
+更新、PDF 导出和卸载与其他系统相同，参见 `管理命令行工具`_。
 
 从源码安装
 ~~~~~~~~~~~~
@@ -92,8 +138,10 @@ HTML 阅读器，以及 CBZ、PDF 和 ZIP 导出。
    doujinshi-dl --help
 
 fish 使用 ``source .venv/bin/activate.fish``；Windows PowerShell 使用
-``.venv\Scripts\Activate.ps1``。也可以直接运行虚拟环境中的可执行文件，
-例如 macOS / Linux 下的 ``.venv/bin/doujinshi-dl``。
+``.venv\Scripts\Activate.ps1``，如果提示禁止运行脚本，先执行一次
+``Set-ExecutionPolicy -Scope CurrentUser RemoteSigned``。也可以直接运行虚拟环境中的
+可执行文件：macOS / Linux 下为 ``.venv/bin/doujinshi-dl``，Windows 下为
+``.venv\Scripts\doujinshi-dl.exe``。
 
 源码环境需要 PDF 支持时运行 ``uv pip install img2pdf``。
 项目使用 Poetry 构建后端，uv 会自动处理构建依赖，无需单独安装 Poetry。
@@ -137,6 +185,14 @@ fish 使用 ``source .venv/bin/activate.fish``；Windows PowerShell 使用
 
    # 下载指定页范围的收藏，每部作品之间等待 1 秒
    doujinshi-dl --favorites --page 3-5,7 --download --delay 1
+
+   # 只保存全部收藏的标题和标签，不下载图片
+   doujinshi-dl --favorites --export-tags --output ./downloads
+   doujinshi-dl --favorites --export-tags favorites.csv
+
+``--export-tags [FILE]`` 将每个结果的 ID、标题和标签写入 ``--output`` 目录下的
+``FILE``（默认 ``titles_tags.json``）。文件名以 ``.csv`` 结尾时输出 CSV（可直接用 Excel 正确打开），否则输出 JSON。
+该选项同样适用于 ``--search``、``--artist`` 和 ``--id``。
 
 搜索语法由插件决定。``--artist`` 可以按作者查询；``--sorting`` 可选
 ``recent``、``popular``、``popular-today``、``popular-week`` 或 ``date``，
