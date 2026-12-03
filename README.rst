@@ -18,8 +18,6 @@ Python 3.12 is recommended; the installation commands below tell uv to select it
 Quick start
 -------------
 
-On Windows, follow `Install on Windows`_ instead.
-
 Install uv following the `official installation guide <https://docs.astral.sh/uv/getting-started/installation/>`_.
 On macOS, you can also use Homebrew:
 
@@ -27,13 +25,11 @@ On macOS, you can also use Homebrew:
 
    brew install uv
 
-Install the application and site plugin in the same isolated environment. This
-installs the latest code from this repository, which includes ``--export-tags``;
-the ``doujinshi-dl`` release on PyPI does not.
+Install the application and site plugin in the same isolated environment:
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai doujinshi-dl
    uv tool update-shell
 
 Open a new terminal and check that the command is available:
@@ -65,65 +61,18 @@ plugin with ``--with`` so it shares that environment; plugins installed elsewher
 cannot be discovered. The application currently loads the first site plugin it finds,
 so install only one site plugin per environment.
 
-Update to the latest code, or uninstall. ``--reinstall`` is required to download new
-code, and it keeps any extra packages you added. uv may still print
-"Nothing to upgrade" after updating.
+Update or uninstall:
 
 .. code-block:: bash
 
-   uv tool upgrade --reinstall doujinshi-dl
+   uv tool upgrade doujinshi-dl
    uv tool uninstall doujinshi-dl
 
-For PDF export, run the install command again with ``img2pdf`` added:
+For PDF export, add ``img2pdf`` while keeping the site plugin:
 
 .. code-block:: bash
 
-   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
-
-Install on Windows
-~~~~~~~~~~~~~~~~~~~~
-
-These steps use PowerShell on Windows 10 or 11 and install the latest code from this
-repository, including ``--export-tags``. Git and Python are not required: uv downloads
-Python 3.12 itself.
-
-1. Install uv, then close PowerShell and open a new window:
-
-   .. code-block:: powershell
-
-      powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-
-   ``winget install --id=astral-sh.uv -e`` also works.
-
-2. Install the application and site plugin, then open a new PowerShell window:
-
-   .. code-block:: powershell
-
-      uv tool install --python 3.12 --with doujinshi-dl-nhentai https://github.com/corruptnova/doujinshi-dl/archive/refs/heads/master.zip
-      uv tool update-shell
-
-3. Recommended: keep settings in your user folder. The plugin stores your token and
-   download history under ``HOME``, which Windows does not set, so they otherwise go to
-   ``%TEMP%\.doujinshi-dl``, where Disk Cleanup or Storage Sense can delete them.
-   Run this once, then open a new PowerShell window:
-
-   .. code-block:: powershell
-
-      [Environment]::SetEnvironmentVariable('HOME', $env:USERPROFILE, 'User')
-
-   Settings are then saved in ``C:\Users\<you>\.doujinshi-dl``.
-
-4. Save your API token, then export your favorites or download as usual:
-
-   .. code-block:: powershell
-
-      doujinshi-dl --token "YOUR_API_TOKEN"
-      doujinshi-dl --favorites --export-tags
-
-   The export is saved as ``titles_tags.json`` in the current folder.
-
-Updating, PDF export, and uninstalling work the same as on other systems; see
-`Manage the command-line tool`_.
+   uv tool install --python 3.12 --with doujinshi-dl-nhentai --with img2pdf doujinshi-dl
 
 Install from source
 ~~~~~~~~~~~~~~~~~~~~~
@@ -134,7 +83,7 @@ editable mode alongside the site plugin:
 
 .. code-block:: bash
 
-   git clone https://github.com/corruptnova/doujinshi-dl.git
+   git clone https://github.com/RicterZ/doujinshi-dl.git
    cd doujinshi-dl
    uv venv --python 3.12
    uv pip install -e . doujinshi-dl-nhentai
@@ -148,10 +97,8 @@ Activate the environment to use the remaining ``doujinshi-dl`` commands in this 
    doujinshi-dl --help
 
 For fish, use ``source .venv/bin/activate.fish``. For Windows PowerShell, use
-``.venv\Scripts\Activate.ps1``; if PowerShell reports that running scripts is disabled,
-run ``Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`` once. You can also run the
-executable directly: ``.venv/bin/doujinshi-dl`` on macOS or Linux, or
-``.venv\Scripts\doujinshi-dl.exe`` on Windows.
+``.venv\Scripts\Activate.ps1``. You can also run the executable directly, for example
+``.venv/bin/doujinshi-dl`` on macOS or Linux.
 
 To enable PDF export in this environment, run ``uv pip install img2pdf``.
 The project uses the Poetry build backend; uv handles build dependencies automatically,
@@ -196,14 +143,6 @@ Page selection accepts a single page, a range, or a combination, such as ``1``,
 
    # Download selected favorites pages, waiting 1 second between galleries
    doujinshi-dl --favorites --page 3-5,7 --download --delay 1
-
-   # Save only the titles and tags of all favorites, without downloading images
-   doujinshi-dl --favorites --export-tags --output ./downloads
-   doujinshi-dl --favorites --export-tags favorites.csv
-
-``--export-tags [FILE]`` writes the ID, title, and tags of each result to ``FILE``
-inside ``--output`` (default ``titles_tags.json``). A ``.csv`` name produces CSV that
-opens correctly in Excel; anything else produces JSON. It also works with ``--search``, ``--artist``, and ``--id``.
 
 Search syntax depends on the plugin. Use ``--artist`` to query by artist.
 ``--sorting`` accepts ``recent``, ``popular``, ``popular-today``, ``popular-week``,
